@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RRB CBT EXAMINATION 2025-26</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background-color: #0d47a1; /* Darker Blue for RRB look */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .content {
+            padding: 30px;
+        }
+
+        /* Login Page Styles */
+        #login-page .instructions {
+            background-color: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+        #login-page .instructions h3 {
+            margin-top: 0;
+            color: #0d47a1;
+        }
+        #login-page .instructions ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+        #login-page .form-group {
+            margin-bottom: 20px;
+        }
+        #login-page label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        #login-page input[type="text"],
+        #login-page input[type="date"],
+        #login-page input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        #login-page button {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        #login-page button:hover {
+            background-color: #218838;
+        }
+        #error-message {
+            color: #d32f2f;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* Exam Page Styles */
+        #exam-page { display: none; }
+        .exam-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        #timer {
+            font-size: 20px;
+            font-weight: bold;
+            color: #c0392b;
+            background-color: #f9e5e3;
+            padding: 5px 15px;
+            border-radius: 5px;
+        }
+        .question-container { margin-bottom: 20px; }
+        .question {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #34495e;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 10px;
+            background-color: #ecf0f1;
+            padding: 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .options label:hover {
+            background-color: #bdc3c7;
+        }
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+        .nav-btn, #submit-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        #back-btn { background-color: #f39c12; }
+        #next-btn { background-color: #3498db; }
+        #submit-btn {
+            background-color: #e74c3c;
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            font-size: 18px;
+        }
+
+        /* Attractive Result Page Styles */
+        #result-page {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            background-color: #f8f9fa;
+        }
+        .result-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #28a745;
+        }
+        .result-box .icon {
+            font-size: 60px;
+            color: #28a745;
+        }
+        .result-box h2 {
+            font-size: 28px;
+            color: #333;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        .result-box p {
+            font-size: 18px;
+            color: #555;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            RRB CBT EXAMINATION 2025-26
+        </div>
+        <div class="content">
+            <!-- Login Page -->
+            <div id="login-page">
+                <div class="instructions">
+                    <h3>महत्वपूर्ण निर्देश</h3>
+                    <ul>
+                        <li>सभी प्रश्नों को ध्यानपूर्वक पढ़ें।</li>
+                        <li>इस परीक्षा में 30 प्रश्न हैं और समय सीमा 30 मिनट है।</li>
+                        <li>लॉगिन करने के लिए अपना नाम, जन्मतिथि और पासवर्ड सही-सही दर्ज करें।</li>
+                        <li>परीक्षा समाप्त होने पर "परीक्षा सबमिट करें" बटन पर क्लिक करें।</li>
+                    </ul>
+                </div>
+                <h2 style="text-align: center; color: #0d47a1;">उम्मीदवार लॉगिन</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="name">नाम (Name):</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">जन्म तिथि (Date of Birth):</label>
+                        <input type="date" id="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">पासवर्ड (Password):</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit">लॉग इन करें</button>
+                    <p id="error-message" style="display: none;">अमान्य पासवर्ड! कृपया पुनः प्रयास करें।</p>
+                </form>
+            </div>
+
+            <!-- Exam Page -->
+            <div id="exam-page">
+                <div class="exam-header">
+                    <h3>प्रश्न पत्र</h3>
+                    <div id="timer">समय शेष: 30:00</div>
+                </div>
+                <div id="question-area">
+                    <!-- Questions will be loaded here by JavaScript -->
+                </div>
+                <div class="navigation-buttons">
+                    <button id="back-btn" class="nav-btn" onclick="navigateQuestion(-1)">पिछला (Back)</button>
+                    <button id="next-btn" class="nav-btn" onclick="navigateQuestion(1)">अगला (Next)</button>
+                </div>
+                 <button id="submit-btn" onclick="submitExam()">परीक्षा सबमिट करें</button>
+            </div>
+
+            <!-- Result Page -->
+            <div id="result-page">
+                <div class="result-box">
+                    <div class="icon">✔</div>
+                    <h2>सफलतापूर्वक सबमिट किया गया!</h2>
+                    <p>आपकी परीक्षा सफलतापूर्वक सबमिट हो गई है।</p>
+                    <p style="font-weight: bold; font-size: 22px; color: #0d47a1;">RESULT COMING SOON</p>
+                    <p>परिणाम और आगे की जानकारी के लिए कृपया आधिकारिक आरआरबी वेबसाइट देखते रहें।</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Login Logic ---
+        function handleLogin(event) {
+            event.preventDefault();
+            const password = document.getElementById('password').value;
+            const validPasswords = ["RRB326518", "RRB326549", "RRB326545"];
+            const errorMessage = document.getElementById('error-message');
+
+            if (validPasswords.includes(password)) {
+                document.getElementById('login-page').style.display = 'none';
+                document.getElementById('exam-page').style.display = 'block';
+                startExam();
+            } else {
+                errorMessage.style.display = 'block';
+            }
+        }
+
+        // --- Exam Logic ---
+        const questions = [
+            { q: "प्रश्न 1: भारत की राजधानी क्या है?", o: ["मुंबई", "नई दिल्ली", "चेन्नई", "कोलकाता"], a: 1 },
+            { q: "प्रश्न 2: 5 + 7 * 2 = ?", o: ["24", "19", "17", "20"], a: 1 },
+            { q: "प्रश्न 3: सूर्य किस दिशा में उगता है?", o: ["पश्चिम", "उत्तर", "पूर्व", "दक्षिण"], a: 2 },
+            { q: "प्रश्न 4: भारत का राष्ट्रीय पशु कौन है?", o: ["शेर", "बाघ", "हाथी", "मोर"], a: 1 },
+            { q: "प्रश्न 5: 'A' के बाद क्या आता है?", o: ["C", "D", "B", "E"], a: 2 },
+            { q: "प्रश्न 6: एक वर्ष में कितने दिन होते हैं (लीप वर्ष नहीं)?", o: ["365", "366", "360", "356"], a: 0 },
+            { q: "प्रश्न 7: इंद्रधनुष में कितने रंग होते हैं?", o: ["5", "6", "7", "8"], a: 2 },
+            { q: "प्रश्न 8: ताजमहल कहाँ स्थित है?", o: ["दिल्ली", "मुंबई", "आगरा", "जयपुर"], a: 2 },
+            { q: "प्रश्न 9: महात्मा गांधी का जन्म कहाँ हुआ था?", o: ["पोरबंदर", "अहमदाबाद", "दिल्ली", "मुंबई"], a: 0 },
+            { q: "प्रश्न 10: 10 * 10 = ?", o: ["1000", "10", "100", "1"], a: 2 },
+            { q: "प्रश्न 11: पृथ्वी पर सबसे बड़ा महाद्वीप कौन सा है?", o: ["अफ्रीका", "एशिया", "यूरोप", "ऑस्ट्रेलिया"], a: 1 },
+            { q: "प्रश्न 12: विश्व का सबसे ऊँचा पर्वत कौन सा है?", o: ["के2", "कंचनजंगा", "माउंट एवरेस्ट", "ल्होत्से"], a: 2 },
+            { q: "प्रश्न 13: भारत के प्रथम प्रधानमंत्री कौन थे?", o: ["महात्मा गांधी", "जवाहरलाल नेहरू", "सरदार पटेल", "इंदिरा गांधी"], a: 1 },
+            { q: "प्रश्न 14: एक त्रिभुज में कितनी भुजाएँ होती हैं?", o: ["2", "3", "4", "5"], a: 1 },
+            { q: "प्रश्न 15: सौर मंडल का सबसे बड़ा ग्रह कौन सा है?", o: ["पृथ्वी", "मंगल", "बृहस्पति", "शनि"], a: 2 },
+            { q: "प्रश्न 16: 'कंप्यूटर का पिता' किसे कहा जाता है?", o: ["बिल गेट्स", "चार्ल्स बैबेज", "स्टीव जॉब्स", "टिम बर्नर्स-ली"], a: 1 },
+            { q: "प्रश्न 17: भारत का राष्ट्रीय खेल क्या है?", o: ["क्रिकेट", "हॉकी", "कबड्डी", "फुटबॉल"], a: 1 },
+            { q: "प्रश्न 18: 1 किलोमीटर में कितने मीटर होते हैं?", o: ["100", "1000", "10", "10000"], a: 1 },
+            { q: "प्रश्न 19: हमारे सौरमंडल में कितने ग्रह हैं?", o: ["7", "8", "9", "10"], a: 1 },
+            { q: "प्रश्न 20: भारत की सबसे लंबी नदी कौन सी है?", o: ["यमुना", "ब्रह्मपुत्र", "गंगा", "गोदावरी"], a: 2 },
+            { q: "प्रश्न 21: प्रकाश की गति क्या है?", o: ["300,000 km/s", "150,000 km/s", "500,000 km/s", "1,000,000 km/s"], a: 0 },
+            { q: "प्रश्न 22: भारत को स्वतंत्रता कब मिली?", o: ["1950", "1947", "1945", "1952"], a: 1 },
+            { q: "प्रश्न 23: एक सप्ताह में कितने दिन होते हैं?", o: ["5", "6", "7", "8"], a: 2 },
+            { q: "प्रश्न 24: कौन सा त्योहार 'रंगों का त्योहार' कहलाता है?", o: ["दिवाली", "होली", "ईद", "क्रिसमस"], a: 1 },
+            { q: "प्रश्न 25: अंग्रेजी वर्णमाला में कितने स्वर होते हैं?", o: ["4", "5", "6", "7"], a: 1 },
+            { q: "प्रश्न 26: 15 - 8 = ?", o: ["6", "7", "8", "9"], a: 1 },
+            { q: "प्रश्न 27: भारत का राष्ट्रीय ध्वज क्या कहलाता है?", o: ["झंडा", "ध्वज", "तिरंगा", "पताका"], a: 2 },
+            { q: "प्रश्न 28: इसरो (ISRO) का मुख्यालय कहाँ है?", o: ["मुंबई", "दिल्ली", "बैंगलोर", "चेन्नई"], a: 2 },
+            { q: "प्रश्न 29: मानव शरीर की सबसे बड़ी हड्डी कौन सी है?", o: ["फीमर", "स्टेपीज", "टिबिअ", "ह्यूमरस"], a: 0 },
+            { q: "प्रश्न 30: अंतिम प्रश्न: 2024 में ओलंपिक कहाँ हुए थे?", o: ["टोक्यो", "लॉस एंजिल्स", "पेरिस", "बीजिंग"], a: 2 }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let timerInterval;
+
+        function startExam() {
+            let time = 30 * 60;
+            const timerElement = document.getElementById('timer');
+            timerInterval = setInterval(() => {
+                let minutes = Math.floor(time / 60);
+                let seconds = time % 60;
+                seconds = seconds < 10 ? '0' + seconds : seconds;
+                minutes = minutes < 10 ? '0' + minutes : minutes;
+                timerElement.textContent = `समय शेष: ${minutes}:${seconds}`;
+                if (--time < 0) {
+                    clearInterval(timerInterval);
+                    submitExam(true); // Auto-submit when time is up
+                }
+            }, 1000);
+            loadQuestion(currentQuestionIndex);
+        }
+
+        function loadQuestion(index) {
+            const questionArea = document.getElementById('question-area');
+            const questionData = questions[index];
+            questionArea.innerHTML = `
+                <div class="question-container">
+                    <div class="question">प्रश्न ${index + 1}: ${questionData.q}</div>
+                    <div class="options">
+                        ${questionData.o.map((option, i) => `
+                            <label>
+                                <input type="radio" name="question${index}" value="${i}" ${userAnswers[index] === i ? 'checked' : ''}>
+                                ${option}
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            document.querySelectorAll(`input[name="question${index}"]`).forEach(input => {
+                input.addEventListener('change', () => {
+                    userAnswers[index] = parseInt(input.value);
+                });
+            });
+
+            document.getElementById('back-btn').style.visibility = index === 0 ? 'hidden' : 'visible';
+            document.getElementById('next-btn').style.visibility = index === questions.length - 1 ? 'hidden' : 'visible';
+        }
+
+        function navigateQuestion(direction) {
+            const newIndex = currentQuestionIndex + direction;
+            if (newIndex >= 0 && newIndex < questions.length) {
+                currentQuestionIndex = newIndex;
+                loadQuestion(currentQuestionIndex);
+            }
+        }
+        
+        function submitExam(isAutoSubmit = false) {
+            clearInterval(timerInterval);
+            if (isAutoSubmit || confirm("क्या आप वाकई परीक्षा सबमिट करना चाहते हैं?")) {
+                document.getElementById('exam-page').style.display = 'none';
+                document.getElementById('result-page').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
